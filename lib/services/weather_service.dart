@@ -32,13 +32,13 @@ class WeatherService {
           groupedData[weather.location]!.add(weather);
         }
 
-        groupedData.forEach((key, value) {
-          value.sort((a, b) {
+        for (var entry in groupedData.entries) {
+          entry.value.sort((a, b) {
             if (a.isCurrent && !b.isCurrent) return -1;
             if (!a.isCurrent && b.isCurrent) return 1;
             return 0;
           });
-        });
+        }
 
         return groupedData;
       } else {
